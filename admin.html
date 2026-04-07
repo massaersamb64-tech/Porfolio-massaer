@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — Portfolio Massaer SAMB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --navy: #111d2e;
+      --navy-light: #192f47;
+      --accent: #b8935a;
+      --accent-soft: #d4b47d;
+      --cream: #f9f6f1;
+      --white: #ffffff;
+      --gray-100: #f3f0eb;
+      --gray-200: #e5e1db;
+      --gray-400: #9a9590;
+      --gray-600: #4d4843;
+      --text: #2b2622;
+      --red: #c0392b;
+      --red-bg: #fdf2f2;
+      --green: #27ae60;
+      --green-bg: #f0faf4;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── LOGIN ── */
+    .login-screen {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .login-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 100%; max-width: 380px;
+      text-align: center;
+    }
+    .login-card h1 {
+      font-family: 'Lora', serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .login-card p {
+      font-size: 0.84rem;
+      color: var(--gray-400);
+      margin-bottom: 1.8rem;
+    }
+    .login-input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: 'Inter', sans-serif;
+      background: var(--gray-100);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 1rem;
+    }
+    .login-input:focus { border-color: var(--accent); }
+    .login-btn {
+      width: 100%;
+      padding: 0.7rem;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .login-btn:hover { background: var(--navy-light); }
+    .login-error {
+      color: var(--red);
+      font-size: 0.8rem;
+      margin-top: 0.8rem;
+      display: none;
+    }
+
+    /* ── DASHBOARD ── */
+    .dashboard { display: none; }
+    .dashboard.active { display: block; }
+    .login-screen.hidden { display: none; }
+
+    .dash-header {
+      background: var(--navy);
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .dash-logo {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      color: var(--accent-soft);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .dash-logo i { font-size: 0.9rem; }
+    .dash-actions { display: flex; gap: 0.6rem; }
+    .dash-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .dash-btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7);
+    }
+    .dash-btn-outline:hover { border-color: var(--accent-soft); color: var(--accent-soft); }
+    .dash-btn-accent {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .dash-btn-accent:hover { background: #c9a366; }
+
+    .dash-content {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    .dash-title {
+      font-family: 'Lora', serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+    .dash-subtitle {
+      font-size: 0.84rem;
+      color: var(--gray-400);
+      margin-bottom: 2rem;
+    }
+
+    /* ── CV LIST ── */
+    .cv-list { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+    .cv-item {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: box-shadow 0.2s;
+    }
+    .cv-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .cv-item-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .cv-item-info { flex: 1; min-width: 0; }
+    .cv-item-title { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 0.15rem; }
+    .cv-item-file { font-size: 0.76rem; color: var(--gray-400); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cv-item-delete {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      background: var(--red-bg);
+      color: var(--red);
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .cv-item-delete:hover { background: #f8d7da; }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--gray-400);
+      font-size: 0.88rem;
+    }
+    .empty-state i { font-size: 2rem; margin-bottom: 0.8rem; display: block; color: var(--gray-200); }
+
+    /* ── ADD FORM ── */
+    .add-section {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .add-section h3 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .add-section h3 i { color: var(--accent); font-size: 0.85rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label { font-size: 0.76rem; font-weight: 600; color: var(--gray-600); }
+    .form-input {
+      padding: 0.55rem 0.8rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-family: 'Inter', sans-serif;
+      background: var(--gray-100);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: var(--accent); }
+    .form-hint { font-size: 0.7rem; color: var(--gray-400); margin-top: 0.15rem; }
+    .add-btn {
+      padding: 0.6rem 1.4rem;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .add-btn:hover { background: #c9a366; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--navy); color: var(--white);
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.82rem; font-weight: 500;
+      opacity: 0; transition: opacity 0.3s, transform 0.3s;
+      z-index: 100;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast i { color: var(--accent-soft); }
+
+    /* ── INFO ── */
+    .info-box {
+      background: #f0f4f8;
+      border: 1px solid #d4dce6;
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+    .info-box strong { color: var(--navy); }
+    .info-box i { color: var(--accent); margin-right: 0.3rem; }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .dash-content { padding: 1.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <h1><i class="fas fa-lock" style="color:var(--accent);font-size:1.1rem;margin-right:0.4rem;"></i> Espace Admin</h1>
+    <p>Connectez-vous pour gerer vos CVs</p>
+    <form onsubmit="attemptLogin(event)">
+      <input type="password" class="login-input" id="passwordInput" placeholder="Mot de passe" autocomplete="current-password"/>
+      <button type="submit" class="login-btn"><i class="fas fa-sign-in-alt"></i> Se connecter</button>
+    </form>
+    <div class="login-error" id="loginError">Mot de passe incorrect</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+  <div class="dash-header">
+    <div class="dash-logo"><i class="fas fa-cog"></i> Admin &mdash; M. SAMB</div>
+    <div class="dash-actions">
+      <a href="index.html" class="dash-btn dash-btn-outline"><i class="fas fa-external-link-alt"></i> Voir le site</a>
+      <button class="dash-btn dash-btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Deconnexion</button>
+    </div>
+  </div>
+
+  <div class="dash-content">
+    <h2 class="dash-title">Gestion des CVs</h2>
+    <p class="dash-subtitle">Ajoutez, supprimez ou modifiez les CVs affiches sur votre portfolio.</p>
+
+    <!-- CV LIST -->
+    <div class="cv-list" id="cvList"></div>
+
+    <!-- ADD FORM -->
+    <div class="add-section">
+      <h3><i class="fas fa-plus-circle"></i> Ajouter un nouveau CV</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Titre du CV</label>
+          <input type="text" class="form-input" id="newTitle" placeholder="Ex: CV — Bureau d'Etudes"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nom du fichier PDF</label>
+          <input type="text" class="form-input" id="newFilename" placeholder="Ex: Mon_CV.pdf"/>
+          <span class="form-hint">Fichier a placer dans assets/cv/</span>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Description courte</label>
+          <input type="text" class="form-input" id="newSubtitle" placeholder="Ex: Oriente calcul de structures et modelisation..."/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Icone FontAwesome</label>
+          <input type="text" class="form-input" id="newIcon" placeholder="fa-building" value="fa-file-pdf"/>
+          <span class="form-hint">Nom de l'icone (ex: fa-building, fa-hard-hat)</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addCv()"><i class="fas fa-plus"></i> Ajouter ce CV</button>
+    </div>
+
+    <div class="info-box">
+      <p><i class="fas fa-info-circle"></i> <strong>Comment ca marche ?</strong></p>
+      <p style="margin-top:0.5rem;">
+        1. Placez votre fichier PDF dans le dossier <strong>assets/cv/</strong> de votre projet.<br>
+        2. Ajoutez l'entree ici avec le nom exact du fichier.<br>
+        3. Les modifications sont enregistrees et visibles immediatement sur votre portfolio.<br>
+        4. Pour publier les changements pour tous les visiteurs, faites un <strong>commit + push</strong> vers GitHub (Netlify se mettra a jour automatiquement).
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastText"></span></div>
+
+<script>
+  // ── CONFIG ──
+  // Change this password as needed
+  const ADMIN_PASSWORD = 'nexus2026';
+
+  const DEFAULT_CVS = [
+    {
+      id: 'cv-be-structures',
+      title: 'CV \u2014 Bureau d\'Etudes Structures',
+      subtitle: 'Oriente calcul de structures, dimensionnement et modelisation selon les Eurocodes.',
+      filename: 'CV_BE_Structures_Massaer.pdf',
+      icon: 'fa-building'
+    },
+    {
+      id: 'cv-conduite-travaux',
+      title: 'CV \u2014 Conduite de Travaux',
+      subtitle: 'Oriente suivi de chantier, coordination des travaux et gestion d\'operations BTP.',
+      filename: 'CV_Conduite_Travaux_Massaer.pdf',
+      icon: 'fa-hard-hat'
+    }
+  ];
+
+  // ── STATE ──
+  let cvList = [];
+
+  function loadCvs() {
+    try {
+      const stored = localStorage.getItem('portfolio_cvs');
+      if (stored) { cvList = JSON.parse(stored); return; }
+    } catch(e) {}
+    cvList = [...DEFAULT_CVS];
+  }
+
+  function saveCvs() {
+    localStorage.setItem('portfolio_cvs', JSON.stringify(cvList));
+  }
+
+  // ── AUTH ──
+  function attemptLogin(e) {
+    e.preventDefault();
+    const pw = document.getElementById('passwordInput').value;
+    if (pw === ADMIN_PASSWORD) {
+      sessionStorage.setItem('admin_auth', '1');
+      showDashboard();
+    } else {
+      const err = document.getElementById('loginError');
+      err.style.display = 'block';
+      document.getElementById('passwordInput').value = '';
+      setTimeout(() => err.style.display = 'none', 3000);
+    }
+  }
+
+  function logout() {
+    sessionStorage.removeItem('admin_auth');
+    location.reload();
+  }
+
+  function showDashboard() {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('dashboard').classList.add('active');
+    loadCvs();
+    renderCvList();
+  }
+
+  // ── RENDER ──
+  function renderCvList() {
+    const container = document.getElementById('cvList');
+    if (cvList.length === 0) {
+      container.innerHTML = '<div class="empty-state"><i class="fas fa-folder-open"></i>Aucun CV pour le moment. Ajoutez-en un ci-dessous.</div>';
+      return;
+    }
+    container.innerHTML = cvList.map((cv, i) => `
+      <div class="cv-item">
+        <div class="cv-item-icon"><i class="fas ${cv.icon || 'fa-file-pdf'}"></i></div>
+        <div class="cv-item-info">
+          <div class="cv-item-title">${cv.title}</div>
+          <div class="cv-item-file"><i class="fas fa-file-pdf" style="margin-right:0.3rem;font-size:0.7rem;"></i>assets/cv/${cv.filename}</div>
+        </div>
+        <button class="cv-item-delete" onclick="deleteCv(${i})" title="Supprimer ce CV"><i class="fas fa-trash-alt"></i></button>
+      </div>
+    `).join('');
+  }
+
+  // ── ACTIONS ──
+  function addCv() {
+    const title = document.getElementById('newTitle').value.trim();
+    const filename = document.getElementById('newFilename').value.trim();
+    const subtitle = document.getElementById('newSubtitle').value.trim();
+    const icon = document.getElementById('newIcon').value.trim() || 'fa-file-pdf';
+
+    if (!title || !filename) {
+      showToast('Veuillez remplir au moins le titre et le nom du fichier.');
+      return;
+    }
+
+    cvList.push({
+      id: 'cv-' + Date.now(),
+      title,
+      subtitle: subtitle || '',
+      filename,
+      icon
+    });
+
+    saveCvs();
+    renderCvList();
+    showToast('CV ajoute avec succes !');
+
+    // Reset form
+    document.getElementById('newTitle').value = '';
+    document.getElementById('newFilename').value = '';
+    document.getElementById('newSubtitle').value = '';
+    document.getElementById('newIcon').value = 'fa-file-pdf';
+  }
+
+  function deleteCv(index) {
+    const cv = cvList[index];
+    if (confirm(`Supprimer "${cv.title}" ?`)) {
+      cvList.splice(index, 1);
+      saveCvs();
+      renderCvList();
+      showToast('CV supprime.');
+    }
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastText').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  // ── INIT ──
+  if (sessionStorage.getItem('admin_auth') === '1') {
+    showDashboard();
+  }
+</script>
+</body>
+</html>

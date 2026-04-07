@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Massaer SAMB — Ingénieur Génie Civil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --navy: #111d2e;
+      --navy-light: #192f47;
+      --accent: #b8935a;
+      --accent-soft: #d4b47d;
+      --accent-bg: rgba(184,147,90,0.08);
+      --cream: #f9f6f1;
+      --white: #ffffff;
+      --gray-100: #f3f0eb;
+      --gray-200: #e5e1db;
+      --gray-400: #9a9590;
+      --gray-500: #706b65;
+      --gray-600: #4d4843;
+      --text: #2b2622;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow: 0 4px 16px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-lg: 0 14px 40px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.04);
+      --radius: 10px;
+      --radius-lg: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* subtle grain texture */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 9999;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.9rem 5%;
+      background: rgba(17,29,46,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184,147,90,0.12);
+    }
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+      letter-spacing: 0.5px;
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent-soft); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: rgba(255,255,255,0.8); border-radius: 2px; transition: 0.3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 8rem 2rem 5rem;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 30% 20%, rgba(184,147,90,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 75% 80%, rgba(25,47,71,0.4) 0%, transparent 70%);
+    }
+    #hero::after {
+      content: ''; position: absolute;
+      bottom: -2px; left: 0; right: 0; height: 80px;
+      background: linear-gradient(to top, var(--cream), transparent);
+    }
+    .hero-badge {
+      display: inline-block;
+      color: var(--accent-soft);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      opacity: 0.8;
+    }
+    .hero-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+    }
+    .hero-title span { color: var(--accent-soft); }
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+    .hero-btns { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.8rem; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.75rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 2px 12px rgba(184,147,90,0.25);
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(184,147,90,0.35); background: #c9a366; }
+    .btn-outline {
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      padding: 0.75rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: border-color 0.25s, color 0.25s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-outline:hover { border-color: var(--accent-soft); color: var(--accent-soft); }
+    .cv-download-row { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
+    .cv-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.65);
+      padding: 0.45rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .cv-btn:hover { background: rgba(184,147,90,0.12); border-color: var(--accent); color: var(--accent-soft); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,0.25); font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    .hero-scroll i { animation: float 2.5s ease-in-out infinite; }
+    @keyframes float { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-5px) } }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 5%; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      color: var(--navy);
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    .section-line {
+      width: 40px; height: 2px;
+      background: var(--accent);
+      margin: 1rem auto 0;
+      border-radius: 1px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 3.5rem;
+      align-items: start;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .about-card {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::after {
+      content: ''; position: absolute; bottom: -40px; right: -40px;
+      width: 120px; height: 120px;
+      background: rgba(184,147,90,0.06); border-radius: 50%;
+    }
+    .about-avatar {
+      width: 76px; height: 76px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; font-family: 'Lora', serif;
+      color: var(--navy); font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+    .about-name { font-family: 'Lora', serif; font-size: 1.35rem; color: var(--white); margin-bottom: 0.3rem; font-weight: 600; }
+    .about-role { color: var(--accent-soft); font-size: 0.82rem; font-weight: 500; margin-bottom: 1.4rem; }
+    .about-info-item {
+      display: flex; align-items: center; gap: 0.65rem;
+      font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-bottom: 0.5rem;
+    }
+    .about-info-item i { color: var(--accent-soft); width: 14px; font-size: 0.75rem; }
+    .about-text h3 { font-family: 'Lora', serif; font-size: 1.45rem; color: var(--navy); margin-bottom: 1rem; font-weight: 600; }
+    .about-text p { color: var(--gray-600); line-height: 1.85; margin-bottom: 0.85rem; font-size: 0.9rem; }
+    .stats-row { display: flex; gap: 2rem; margin-top: 1.8rem; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-number { font-family: 'Lora', serif; font-size: 1.75rem; color: var(--navy); font-weight: 700; }
+    .stat-label { font-size: 0.72rem; color: var(--gray-400); letter-spacing: 0.3px; margin-top: 0.15rem; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--cream); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.2rem;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .skill-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      border: 1px solid var(--gray-200);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .skill-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .skill-card-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.1rem; }
+    .skill-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-soft); font-size: 1rem; flex-shrink: 0;
+    }
+    .skill-card h4 { font-size: 0.92rem; color: var(--navy); font-weight: 600; }
+    .skill-tag {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      background: var(--gray-100);
+      color: var(--gray-600);
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      margin: 0.18rem 0.12rem;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--white); }
+    .timeline { max-width: 780px; margin: 0 auto; position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 22px; top: 0; bottom: 0;
+      width: 1.5px;
+      background: linear-gradient(to bottom, var(--accent), var(--gray-200));
+    }
+    .tl-item { display: flex; gap: 1.8rem; margin-bottom: 2.2rem; position: relative; }
+    .tl-dot {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      background: var(--navy); border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-soft); font-size: 0.95rem; z-index: 1;
+    }
+    .tl-content {
+      background: var(--cream); border-radius: var(--radius);
+      padding: 1.4rem 1.6rem; flex: 1;
+      border: 1px solid var(--gray-200);
+      transition: box-shadow 0.3s ease;
+    }
+    .tl-content:hover { box-shadow: var(--shadow); }
+    .tl-date { font-size: 0.73rem; color: var(--accent); font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .tl-title { font-size: 0.98rem; color: var(--navy); font-weight: 700; margin-bottom: 0.2rem; }
+    .tl-company { font-size: 0.82rem; color: var(--gray-400); margin-bottom: 0.8rem; }
+    .tl-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: var(--accent-bg); color: var(--accent);
+      border: 1px solid rgba(184,147,90,0.2);
+      padding: 0.2rem 0.6rem; border-radius: 6px;
+      font-size: 0.7rem; font-weight: 600; margin-bottom: 0.7rem;
+    }
+    .tl-content ul { padding-left: 1.1rem; }
+    .tl-content li { color: var(--gray-600); font-size: 0.85rem; margin-bottom: 0.35rem; line-height: 1.65; }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--cream); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.3rem;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .project-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .project-thumb {
+      height: 140px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; color: rgba(255,255,255,0.9);
+    }
+    .t1 { background: linear-gradient(145deg, #111d2e 0%, #1a3550 100%); }
+    .t2 { background: linear-gradient(145deg, #1a2e25 0%, #243d33 100%); }
+    .t3 { background: linear-gradient(145deg, #231a2e 0%, #332440 100%); }
+    .t4 { background: linear-gradient(145deg, #2e251a 0%, #403320 100%); }
+    .t5 { background: linear-gradient(145deg, #1a252e 0%, #203345 100%); }
+    .project-body { padding: 1.3rem; }
+    .project-type { font-size: 0.68rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
+    .project-title { font-size: 0.96rem; color: var(--navy); font-weight: 700; margin-bottom: 0.5rem; line-height: 1.35; }
+    .project-desc { font-size: 0.83rem; color: var(--gray-500); line-height: 1.65; margin-bottom: 0.8rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .project-tag { padding: 0.2rem 0.55rem; border-radius: 5px; background: var(--gray-100); color: var(--gray-600); font-size: 0.7rem; font-weight: 600; }
+
+    /* ── PLANS ── */
+    #plans { background: var(--white); }
+    .plans-tabs { display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .plan-tab {
+      padding: 0.45rem 1.2rem; border-radius: 7px;
+      border: 1.5px solid var(--gray-200);
+      background: transparent; color: var(--gray-400);
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .plan-tab.active, .plan-tab:hover { border-color: var(--accent); color: var(--navy); background: var(--accent-bg); }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.2rem;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .plan-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .plan-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .plan-canvas-wrap {
+      width: 100%; height: 180px;
+      background: var(--gray-100);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .plan-canvas-wrap img.plan-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .plan-canvas-wrap .pdf-loading { color: var(--gray-400); font-size: 0.78rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    .plan-canvas-wrap .pdf-loading i { font-size: 1.6rem; color: var(--accent); }
+    .plan-info { padding: 0.9rem 1rem; }
+    .plan-label { font-size: 0.66rem; color: var(--accent); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .plan-name { font-size: 0.86rem; color: var(--navy); font-weight: 600; margin-bottom: 0.6rem; line-height: 1.4; }
+    .plan-actions { display: flex; gap: 0.4rem; }
+    .plan-btn {
+      flex: 1; padding: 0.38rem; border-radius: 6px;
+      font-size: 0.73rem; font-weight: 600;
+      text-decoration: none; text-align: center;
+      transition: 0.2s; border: none; cursor: pointer;
+    }
+    .plan-btn-view { background: var(--navy); color: var(--white); }
+    .plan-btn-view:hover { background: var(--navy-light); }
+    .plan-btn-dl { background: var(--accent-bg); color: var(--accent); border: 1px solid rgba(184,147,90,0.2); }
+    .plan-btn-dl:hover { background: var(--accent); color: var(--white); }
+
+    /* ── CALCULS ── */
+    #calculs { background: var(--navy); padding: 6rem 5%; }
+    #calculs .section-title { color: var(--white); }
+    #calculs .section-tag { color: var(--accent-soft); }
+    .calculs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 1.2rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .calcul-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(184,147,90,0.15);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: background 0.3s, transform 0.3s;
+      display: flex; flex-direction: column;
+    }
+    .calcul-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-2px); }
+    .calcul-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: rgba(184,147,90,0.1);
+      border: 1px solid rgba(184,147,90,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-soft); font-size: 1.2rem; margin-bottom: 1rem;
+    }
+    .calcul-type { font-size: 0.68rem; color: var(--accent-soft); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .calcul-title { font-size: 0.95rem; color: var(--white); font-weight: 600; margin-bottom: 0.5rem; line-height: 1.4; }
+    .calcul-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.65; flex: 1; margin-bottom: 1rem; }
+    .calcul-footer { display: flex; align-items: center; justify-content: space-between; }
+    .calcul-format { font-size: 0.7rem; color: rgba(255,255,255,0.3); font-weight: 500; }
+    .calcul-dl {
+      background: var(--accent); color: var(--white);
+      padding: 0.38rem 0.9rem; border-radius: 6px;
+      font-size: 0.76rem; font-weight: 600; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .calcul-dl:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(184,147,90,0.3); }
+    .norm-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.7rem; }
+    .norm-tag { padding: 0.18rem 0.5rem; border-radius: 5px; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); font-size: 0.68rem; font-weight: 500; }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--cream); }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.2rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .edu-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      border: 1px solid var(--gray-200);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .edu-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .edu-year { font-size: 0.73rem; color: var(--accent); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .edu-degree { font-family: 'Lora', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 0.35rem; font-weight: 600; }
+    .edu-school { font-size: 0.85rem; color: var(--gray-400); margin-bottom: 0.9rem; }
+    .edu-badge {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: var(--accent-bg); color: var(--accent);
+      border: 1px solid rgba(184,147,90,0.2);
+      padding: 0.25rem 0.7rem; border-radius: 6px;
+      font-size: 0.73rem; font-weight: 600;
+    }
+
+    /* ── NOTES ── */
+    #notes { background: var(--white); }
+    .notes-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      max-width: 1060px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .chart-wrap {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      border: 1px solid var(--gray-200);
+    }
+    .chart-wrap canvas { max-height: 300px; }
+    .highlight-cards { display: flex; flex-direction: column; gap: 0.9rem; }
+    .highlight-sem {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      border: 1px solid var(--gray-200);
+    }
+    .highlight-sem-title { font-size: 0.73rem; font-weight: 600; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.7rem; }
+    .highlight-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .highlight-tag {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.25rem 0.6rem; border-radius: 6px;
+      background: var(--accent-bg);
+      border: 1px solid rgba(184,147,90,0.15);
+      font-size: 0.73rem; color: var(--navy); font-weight: 500;
+    }
+    .highlight-tag .note { color: var(--accent); font-weight: 700; }
+
+    /* ── CV ── */
+    #cv-section { background: var(--cream); }
+    .cv-cards { display: flex; gap: 1.3rem; justify-content: center; flex-wrap: wrap; max-width: 800px; margin: 0 auto; }
+    .cv-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem 2.2rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      flex: 1; min-width: 240px;
+    }
+    .cv-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .cv-card-icon { font-size: 2.2rem; color: var(--accent); margin-bottom: 0.9rem; }
+    .cv-card-title { font-size: 0.95rem; color: var(--navy); font-weight: 700; margin-bottom: 0.35rem; }
+    .cv-card-sub { font-size: 0.82rem; color: var(--gray-400); margin-bottom: 1.2rem; line-height: 1.55; }
+    .cv-dl-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--navy); color: var(--white);
+      padding: 0.55rem 1.3rem; border-radius: 7px;
+      font-size: 0.82rem; font-weight: 600; text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .cv-dl-btn:hover { background: var(--accent); transform: translateY(-1px); }
+
+    /* ── TOOLS ── */
+    #tools { background: var(--white); }
+    .tools-row { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; max-width: 780px; margin: 0 auto; }
+    .tool-pill {
+      background: var(--cream);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      display: flex; align-items: center; gap: 0.55rem;
+      font-weight: 600; font-size: 0.85rem; color: var(--navy);
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    }
+    .tool-pill:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .tool-pill i { color: var(--accent); font-size: 0.9rem; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--cream); }
+    .contact-inner { max-width: 660px; margin: 0 auto; text-align: center; }
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin: 2.5rem 0;
+    }
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.3rem 0.9rem;
+      border: 1px solid var(--gray-200);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .contact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .contact-card i { font-size: 1.2rem; color: var(--accent); margin-bottom: 0.6rem; display: block; }
+    .contact-card p { font-size: 0.78rem; color: var(--gray-400); margin-bottom: 0.25rem; font-weight: 500; }
+    .contact-card a { font-size: 0.84rem; color: var(--navy); font-weight: 600; text-decoration: none; }
+    .contact-card a:hover { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 1.5rem;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.78rem;
+    }
+    footer span { color: var(--accent-soft); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .notes-layout { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--navy); padding: 1rem 5%; gap: 0.8rem;
+        border-top: 1px solid rgba(184,147,90,0.1);
+      }
+      .timeline::before { left: 18px; }
+      .tl-dot { width: 40px; height: 40px; }
+      section { padding: 4rem 5%; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+    .reveal-delay-5 { transition-delay: 0.4s; }
+
+    /* ── ADMIN LINK ── */
+    .admin-link {
+      position: fixed; bottom: 1rem; right: 1rem; z-index: 50;
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--navy); color: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 0.85rem;
+      opacity: 0.25; transition: opacity 0.3s;
+    }
+    .admin-link:hover { opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">M. SAMB</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">A propos</a></li>
+    <li><a href="#skills">Competences</a></li>
+    <li><a href="#experience">Experiences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#calculs">Calculs</a></li>
+    <li><a href="#education">Formation</a></li>
+    <li><a href="#notes">Notes</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge">Portfolio &mdash; Ingenieur Genie Civil</div>
+    <h1 class="hero-title">Massaer <span>SAMB</span></h1>
+    <p class="hero-sub">Ingenieur en Genie Civil &amp; Construction Durable<br>Master 1 &middot; Universite de Reims Champagne-Ardenne</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary"><i class="fas fa-folder-open"></i> Voir mes projets</a>
+      <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i> Me contacter</a>
+    </div>
+    <div class="cv-download-row" id="heroCvButtons"></div>
+  </div>
+  <div class="hero-scroll"><span>Defiler</span><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-tag">01 &middot; Presentation</div>
+    <h2 class="section-title">A propos de moi</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-card reveal">
+      <div class="about-avatar">MS</div>
+      <div class="about-name">Massaer SAMB</div>
+      <div class="about-role">Ingenieur Genie Civil &middot; Master 1 GCCD</div>
+      <div class="about-info-item"><i class="fas fa-map-marker-alt"></i> 1 bd Dr Henri Henrot, 51100 Reims</div>
+      <div class="about-info-item"><i class="fas fa-envelope"></i> massaersamb64@gmail.com</div>
+      <div class="about-info-item"><i class="fas fa-phone"></i> 07 45 69 08 99</div>
+      <div class="about-info-item"><i class="fas fa-birthday-cake"></i> 22 ans</div>
+      <div class="about-info-item"><i class="fas fa-language"></i> Francais &middot; Anglais intermediaire</div>
+    </div>
+    <div class="about-text reveal reveal-delay-1">
+      <h3>Passionne par la construction et les structures</h3>
+      <p>
+        Etudiant en Master 1 Genie Civil et Construction Durable a l'Universite de Reims
+        Champagne-Ardenne, je me consacre au calcul des structures, a la modelisation
+        structurale et a la conception de batiments selon les Eurocodes. Mon objectif : concevoir
+        des ouvrages rigoureux, durables et ancres dans les realites du terrain.
+      </p>
+      <p>
+        Mon parcours m'a permis de developper une solide maitrise des outils de conception
+        et d'analyse structurale, ainsi qu'une rigueur methodologique indispensable dans le
+        secteur du BTP. Des projets academiques exigeants aux missions professionnelles
+        concretes, chaque experience a renforce ma vision globale du metier d'ingenieur.
+      </p>
+      <p>
+        Anime par l'esprit d'entreprise, j'ai fonde <strong>Nexus Structure</strong>,
+        une structure freelance dediee a l'ingenierie structurale et a la conception architecturale,
+        avec laquelle j'accompagne des clients au Senegal, au Togo et en Cote d'Ivoire.
+      </p>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-number">3+</div><div class="stat-label">Ans d'etudes GC</div></div>
+        <div class="stat"><div class="stat-number">6+</div><div class="stat-label">Projets realises</div></div>
+        <div class="stat"><div class="stat-number">3</div><div class="stat-label">Pays en freelance</div></div>
+        <div class="stat"><div class="stat-number">4</div><div class="stat-label">Outils de calcul</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <div class="section-tag">02 &middot; Savoir-faire</div>
+    <h2 class="section-title">Competences techniques</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-header"><div class="skill-icon"><i class="fas fa-calculator"></i></div><h4>Calcul des structures</h4></div>
+      <span class="skill-tag">Calcul RDM</span>
+      <span class="skill-tag">Beton arme</span>
+      <span class="skill-tag">Structure metallique</span>
+      <span class="skill-tag">Structure bois</span>
+      <span class="skill-tag">Descentes de charges</span>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-card-header"><div class="skill-icon"><i class="fas fa-book"></i></div><h4>Normes &amp; Eurocodes</h4></div>
+      <span class="skill-tag">Eurocode 0</span>
+      <span class="skill-tag">Eurocode 1</span>
+      <span class="skill-tag">Eurocode 2</span>
+      <span class="skill-tag">Eurocode 3</span>
+      <span class="skill-tag">Eurocode 5</span>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-card-header"><div class="skill-icon"><i class="fas fa-drafting-compass"></i></div><h4>Conception &amp; Plans</h4></div>
+      <span class="skill-tag">Plans architecturaux</span>
+      <span class="skill-tag">Plans de structure</span>
+      <span class="skill-tag">Plans de ferraillage</span>
+      <span class="skill-tag">Plans de coffrage</span>
+      <span class="skill-tag">VRD</span>
+    </div>
+    <div class="skill-card reveal reveal-delay-3">
+      <div class="skill-card-header"><div class="skill-icon"><i class="fas fa-hard-hat"></i></div><h4>Gestion &amp; Suivi</h4></div>
+      <span class="skill-tag">Etudes de prix</span>
+      <span class="skill-tag">Suivi de chantier</span>
+      <span class="skill-tag">Gestion de patrimoine</span>
+      <span class="skill-tag">Securite ERP</span>
+      <span class="skill-tag">Base de donnees</span>
+    </div>
+    <div class="skill-card reveal reveal-delay-4">
+      <div class="skill-card-header"><div class="skill-icon"><i class="fas fa-leaf"></i></div><h4>Environnement &amp; Confort</h4></div>
+      <span class="skill-tag">Qualite de l'air (QAI)</span>
+      <span class="skill-tag">Acoustique du batiment</span>
+      <span class="skill-tag">Construction durable</span>
+    </div>
+    <div class="skill-card reveal reveal-delay-5">
+      <div class="skill-card-header"><div class="skill-icon"><i class="fas fa-star"></i></div><h4>Qualites personnelles</h4></div>
+      <span class="skill-tag">Rigueur &amp; precision</span>
+      <span class="skill-tag">Analyse &amp; resolution</span>
+      <span class="skill-tag">Esprit d'equipe</span>
+      <span class="skill-tag">Communication technique</span>
+      <span class="skill-tag">Autonomie</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <div class="section-tag">03 &middot; Parcours</div>
+    <h2 class="section-title">Experiences professionnelles</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot"><i class="fas fa-rocket"></i></div>
+      <div class="tl-content">
+        <div class="tl-date">Depuis septembre 2025 &middot; Entrepreneuriat</div>
+        <div class="tl-title">Fondateur &mdash; Nexus Structure</div>
+        <div class="tl-company"><i class="fas fa-globe"></i> Senegal &middot; Togo &middot; Cote d'Ivoire</div>
+        <div class="tl-badge"><i class="fas fa-briefcase"></i> Projet entrepreneurial personnel</div>
+        <ul>
+          <li>Realisation des plans architecturaux et de structures</li>
+          <li>Dimensionnement des elements porteurs selon les Eurocodes</li>
+          <li>Collaboration avec differentes structures dans le domaine</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item reveal reveal-delay-1">
+      <div class="tl-dot"><i class="fas fa-hard-hat"></i></div>
+      <div class="tl-content">
+        <div class="tl-date">Mai &ndash; Juillet 2025 &middot; Stage</div>
+        <div class="tl-title">Gestion de patrimoine &amp; Securite des ERP</div>
+        <div class="tl-company"><i class="fas fa-map-marker-alt"></i> Crous de Creteil &mdash; Saint-Denis (93)</div>
+        <ul>
+          <li>Recensement et inventaire des batiments, equipements et affectations du parc immobilier</li>
+          <li>Mise a jour et fiabilisation des bases de donnees patrimoniales</li>
+          <li>Suivi et coordination de l'entretien et des operations de travaux</li>
+          <li>Participation a la preparation et au suivi des commissions de securite</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item reveal reveal-delay-2">
+      <div class="tl-dot"><i class="fas fa-building"></i></div>
+      <div class="tl-content">
+        <div class="tl-date">Janvier &ndash; Decembre 2024 &middot; Immersion professionnelle</div>
+        <div class="tl-title">Immersion de chantier &mdash; Conducteur de travaux</div>
+        <div class="tl-company"><i class="fas fa-map-marker-alt"></i> Demathieu Bard &mdash; Reims (51)</div>
+        <ul>
+          <li>Observation et analyse des methodologies de construction sur le chantier &laquo; Maison des Sciences &raquo;</li>
+          <li>Echanges techniques avec les ingenieurs et conducteurs de travaux</li>
+          <li>Participation aux reunions d'equipe : partage d'idees, analyse des problemes et solutions retenues</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item reveal reveal-delay-3">
+      <div class="tl-dot"><i class="fas fa-chalkboard-teacher"></i></div>
+      <div class="tl-content">
+        <div class="tl-date">Activite parallele &middot; En cours</div>
+        <div class="tl-title">Professeur particulier &mdash; Mathematiques</div>
+        <div class="tl-company"><i class="fas fa-map-marker-alt"></i> Reims</div>
+        <ul>
+          <li>Accompagnement d'eleves en difficulte dans la maitrise des fondamentaux mathematiques</li>
+          <li>Elaboration de seances pedagogiques adaptees au niveau et aux besoins de chaque eleve</li>
+          <li>Suivi regulier des progres et renforcement de la confiance en soi des apprenants</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-tag">04 &middot; Realisations</div>
+    <h2 class="section-title">Projets academiques</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-thumb t1"><i class="fas fa-building" style="font-size:2.4rem;opacity:0.6"></i></div>
+      <div class="project-body">
+        <div class="project-type">Structure &middot; Beton arme</div>
+        <div class="project-title">Dimensionnement d'un batiment R+4 avec sous-sols</div>
+        <div class="project-desc">Predimensionnement et dimensionnement complet d'un immeuble d'habitation (R+4, 2 niveaux de sous-sol) : poteaux, poutres, dalles et fondations selon l'Eurocode 2.</div>
+        <div class="project-tags"><span class="project-tag">Eurocode 2</span><span class="project-tag">Beton arme</span><span class="project-tag">REVIT</span><span class="project-tag">RDM 6</span></div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-thumb t2"><i class="fas fa-road" style="font-size:2.4rem;opacity:0.6"></i></div>
+      <div class="project-body">
+        <div class="project-type">Infrastructure &middot; VRD</div>
+        <div class="project-title">Projet VRD 2025</div>
+        <div class="project-desc">Etude complete de voiries et reseaux divers : conception des traces, dimensionnement des reseaux d'assainissement, gestion des eaux pluviales et amenagements de voirie.</div>
+        <div class="project-tags"><span class="project-tag">VRD</span><span class="project-tag">Assainissement</span><span class="project-tag">AutoCAD</span></div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-thumb t3"><i class="fas fa-cogs" style="font-size:2.4rem;opacity:0.6"></i></div>
+      <div class="project-body">
+        <div class="project-type">Structure &middot; Metal</div>
+        <div class="project-title">Charpente metallique</div>
+        <div class="project-desc">Dimensionnement d'une charpente metallique selon l'Eurocode 3 : calcul des efforts, verification des etats limites ultimes et de service, assemblages et contreventement.</div>
+        <div class="project-tags"><span class="project-tag">Eurocode 3</span><span class="project-tag">Acier</span><span class="project-tag">Arche Graitec</span></div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-3">
+      <div class="project-thumb t4"><i class="fas fa-volume-up" style="font-size:2.4rem;opacity:0.6"></i></div>
+      <div class="project-body">
+        <div class="project-type">Environnement &middot; Confort</div>
+        <div class="project-title">Projet Acoustique &mdash; IEB</div>
+        <div class="project-desc">Analyse des nuisances sonores dans un batiment a usage d'enseignement, diagnostic acoustique et proposition de solutions d'isolation conformes aux reglementations en vigueur.</div>
+        <div class="project-tags"><span class="project-tag">Acoustique</span><span class="project-tag">Isolation</span><span class="project-tag">Reglementation</span></div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-4">
+      <div class="project-thumb t5"><i class="fas fa-wind" style="font-size:2.4rem;opacity:0.6"></i></div>
+      <div class="project-body">
+        <div class="project-type">Environnement &middot; QAI</div>
+        <div class="project-title">Qualite de l'Air Interieur (QAI)</div>
+        <div class="project-desc">Diagnostic de la qualite de l'air interieur d'un batiment : identification des polluants, analyse des systemes de ventilation et recommandations d'amelioration.</div>
+        <div class="project-tags"><span class="project-tag">QAI</span><span class="project-tag">Ventilation</span><span class="project-tag">Sante batiment</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <div class="section-header reveal">
+    <div class="section-tag">05 &middot; Plans &amp; Dessins</div>
+    <h2 class="section-title">Plans realises</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="plans-tabs">
+    <button class="plan-tab active" onclick="filterPlans('all', this)">Tous</button>
+    <button class="plan-tab" onclick="filterPlans('archi', this)">Plans architecturaux</button>
+    <button class="plan-tab" onclick="filterPlans('structure', this)">Plans de structure</button>
+  </div>
+  <div class="plans-grid reveal" id="plansGrid">
+
+    <div class="plan-card" data-cat="archi">
+      <div class="plan-canvas-wrap">
+        <img class="plan-thumb" src="assets/thumbnails/Permis_Construire_Bamba.png" alt="Permis de construire Bamba" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pdf-loading" style="display:none;"><i class="fas fa-drafting-compass"></i><span>Plan architectural</span></div>
+      </div>
+      <div class="plan-info">
+        <div class="plan-label">Architectural &middot; Permis de construire</div>
+        <div class="plan-name">Carnet A3 &mdash; Permis de construire Bamba</div>
+        <div class="plan-actions">
+          <button class="plan-btn plan-btn-view" onclick="window.open('assets/plans/Permis_Construire_Bamba.pdf','_blank')"><i class="fas fa-eye"></i> Voir</button>
+          <a href="assets/plans/Permis_Construire_Bamba.pdf" download class="plan-btn plan-btn-dl"><i class="fas fa-download"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-card" data-cat="archi">
+      <div class="plan-canvas-wrap">
+        <img class="plan-thumb" src="assets/thumbnails/Maison_La_Formerie.png" alt="Maison La Formerie" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pdf-loading" style="display:none;"><i class="fas fa-drafting-compass"></i><span>Plan architectural</span></div>
+      </div>
+      <div class="plan-info">
+        <div class="plan-label">Architectural &middot; Maison individuelle</div>
+        <div class="plan-name">Plans &mdash; Maison La Formerie</div>
+        <div class="plan-actions">
+          <button class="plan-btn plan-btn-view" onclick="window.open('assets/plans/Maison_La_Formerie.pdf','_blank')"><i class="fas fa-eye"></i> Voir</button>
+          <a href="assets/plans/Maison_La_Formerie.pdf" download class="plan-btn plan-btn-dl"><i class="fas fa-download"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-card" data-cat="structure">
+      <div class="plan-canvas-wrap">
+        <img class="plan-thumb" src="assets/thumbnails/Plan_Coffrage_Couleur.png" alt="Plan de coffrage couleur" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pdf-loading" style="display:none;"><i class="fas fa-layer-group"></i><span>Plan de structure</span></div>
+      </div>
+      <div class="plan-info">
+        <div class="plan-label">Structure &middot; Coffrage</div>
+        <div class="plan-name">Plan de coffrage &mdash; Projet BA (couleur)</div>
+        <div class="plan-actions">
+          <button class="plan-btn plan-btn-view" onclick="window.open('assets/plans/Plan_Coffrage_Couleur.pdf','_blank')"><i class="fas fa-eye"></i> Voir</button>
+          <a href="assets/plans/Plan_Coffrage_Couleur.pdf" download class="plan-btn plan-btn-dl"><i class="fas fa-download"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-card" data-cat="structure">
+      <div class="plan-canvas-wrap">
+        <img class="plan-thumb" src="assets/thumbnails/Plan_Coupe_Dalles.png" alt="Plan de coupe des dalles" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pdf-loading" style="display:none;"><i class="fas fa-layer-group"></i><span>Plan de structure</span></div>
+      </div>
+      <div class="plan-info">
+        <div class="plan-label">Structure &middot; Coupe</div>
+        <div class="plan-name">Plan de coupe des dalles &mdash; Projet BA</div>
+        <div class="plan-actions">
+          <button class="plan-btn plan-btn-view" onclick="window.open('assets/plans/Plan_Coupe_Dalles.pdf','_blank')"><i class="fas fa-eye"></i> Voir</button>
+          <a href="assets/plans/Plan_Coupe_Dalles.pdf" download class="plan-btn plan-btn-dl"><i class="fas fa-download"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-card" data-cat="structure">
+      <div class="plan-canvas-wrap">
+        <img class="plan-thumb" src="assets/thumbnails/Plan_Ferraillage_Poteaux.png" alt="Ferraillage Poteaux" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pdf-loading" style="display:none;"><i class="fas fa-layer-group"></i><span>Plan de structure</span></div>
+      </div>
+      <div class="plan-info">
+        <div class="plan-label">Structure &middot; Ferraillage</div>
+        <div class="plan-name">Plan de ferraillage &mdash; Poteaux</div>
+        <div class="plan-actions">
+          <button class="plan-btn plan-btn-view" onclick="window.open('assets/plans/Plan_Ferraillage_Poteaux.pdf','_blank')"><i class="fas fa-eye"></i> Voir</button>
+          <a href="assets/plans/Plan_Ferraillage_Poteaux.pdf" download class="plan-btn plan-btn-dl"><i class="fas fa-download"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-card" data-cat="structure">
+      <div class="plan-canvas-wrap">
+        <img class="plan-thumb" src="assets/thumbnails/Plan_Ferraillage_Poutre1.png" alt="Ferraillage Poutre 1" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pdf-loading" style="display:none;"><i class="fas fa-layer-group"></i><span>Plan de structure</span></div>
+      </div>
+      <div class="plan-info">
+        <div class="plan-label">Structure &middot; Ferraillage</div>
+        <div class="plan-name">Plan de ferraillage &mdash; Poutre 1</div>
+        <div class="plan-actions">
+          <button class="plan-btn plan-btn-view" onclick="window.open('assets/plans/Plan_Ferraillage_Poutre1.pdf','_blank')"><i class="fas fa-eye"></i> Voir</button>
+          <a href="assets/plans/Plan_Ferraillage_Poutre1.pdf" download class="plan-btn plan-btn-dl"><i class="fas fa-download"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-card" data-cat="structure">
+      <div class="plan-canvas-wrap">
+        <img class="plan-thumb" src="assets/thumbnails/Plan_Ferraillage_Poutre2.png" alt="Ferraillage Poutre 2" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pdf-loading" style="display:none;"><i class="fas fa-layer-group"></i><span>Plan de structure</span></div>
+      </div>
+      <div class="plan-info">
+        <div class="plan-label">Structure &middot; Ferraillage</div>
+        <div class="plan-name">Plan de ferraillage &mdash; Poutre 2</div>
+        <div class="plan-actions">
+          <button class="plan-btn plan-btn-view" onclick="window.open('assets/plans/Plan_Ferraillage_Poutre2.pdf','_blank')"><i class="fas fa-eye"></i> Voir</button>
+          <a href="assets/plans/Plan_Ferraillage_Poutre2.pdf" download class="plan-btn plan-btn-dl"><i class="fas fa-download"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-card" data-cat="structure">
+      <div class="plan-canvas-wrap">
+        <img class="plan-thumb" src="assets/thumbnails/Carnet_Plans_BA.png" alt="Carnet de plans BA" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pdf-loading" style="display:none;"><i class="fas fa-layer-group"></i><span>Plan de structure</span></div>
+      </div>
+      <div class="plan-info">
+        <div class="plan-label">Structure &middot; Carnet</div>
+        <div class="plan-name">Carnet de plans complet &mdash; Projet BA</div>
+        <div class="plan-actions">
+          <button class="plan-btn plan-btn-view" onclick="window.open('assets/plans/Carnet_Plans_BA.pdf','_blank')"><i class="fas fa-eye"></i> Voir</button>
+          <a href="assets/plans/Carnet_Plans_BA.pdf" download class="plan-btn plan-btn-dl"><i class="fas fa-download"></i></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CALCULS -->
+<section id="calculs">
+  <div class="section-header reveal">
+    <div class="section-tag">06 &middot; Ingenierie numerique</div>
+    <h2 class="section-title">Feuilles de calcul</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="calculs-grid">
+    <div class="calcul-card reveal">
+      <div class="calcul-icon"><i class="fas fa-table"></i></div>
+      <div class="calcul-type">Beton arme &middot; Eurocode 2</div>
+      <div class="calcul-title">Calcul des armatures transversales &mdash; EC2</div>
+      <div class="norm-tags"><span class="norm-tag">EN 1992</span><span class="norm-tag">Cisaillement</span></div>
+      <div class="calcul-desc">Feuille de calcul automatisee pour le dimensionnement des armatures transversales (etriers) selon l'Eurocode 2. Verification de l'effort tranchant et calcul de la section d'acier necessaire.</div>
+      <div class="calcul-footer">
+        <span class="calcul-format"><i class="fas fa-file-excel"></i> .xlsx</span>
+        <a href="assets/calculs/Calcul_Armatures_Transversales_EC2.xlsx" download class="calcul-dl"><i class="fas fa-download"></i> Telecharger</a>
+      </div>
+    </div>
+    <div class="calcul-card reveal reveal-delay-1">
+      <div class="calcul-icon"><i class="fas fa-ruler-combined"></i></div>
+      <div class="calcul-type">Predimensionnement &middot; Euronormes</div>
+      <div class="calcul-title">Predimensionnement des elements porteurs</div>
+      <div class="norm-tags"><span class="norm-tag">EN 1990</span><span class="norm-tag">EN 1991</span><span class="norm-tag">EC2 / EC3</span></div>
+      <div class="calcul-desc">Outil de predimensionnement rapide des poutres, poteaux et dalles selon les Euronormes. Estimation des sections en beton arme, acier et bois a partir des portees et charges.</div>
+      <div class="calcul-footer">
+        <span class="calcul-format"><i class="fas fa-file-excel"></i> .xlsx</span>
+        <a href="assets/calculs/Predimensionnement_EN.xlsx" download class="calcul-dl"><i class="fas fa-download"></i> Telecharger</a>
+      </div>
+    </div>
+    <div class="calcul-card reveal reveal-delay-2">
+      <div class="calcul-icon"><i class="fas fa-sliders-h"></i></div>
+      <div class="calcul-type">Beton arme &middot; Etriers</div>
+      <div class="calcul-title">Espacement des etriers &mdash; EC2 complet</div>
+      <div class="norm-tags"><span class="norm-tag">EN 1992</span><span class="norm-tag">Detaillage</span></div>
+      <div class="calcul-desc">Calcul complet de l'espacement des etriers selon l'Eurocode 2, integrant les conditions minimales et maximales de detaillage, les regles de bonne pratique et les verifications croisees.</div>
+      <div class="calcul-footer">
+        <span class="calcul-format"><i class="fas fa-file-excel"></i> .xlsx</span>
+        <a href="assets/calculs/Calcul_Espacement_Etriers_EC2.xlsx" download class="calcul-dl"><i class="fas fa-download"></i> Telecharger</a>
+      </div>
+    </div>
+    <div class="calcul-card reveal reveal-delay-3">
+      <div class="calcul-icon"><i class="fas fa-layer-group"></i></div>
+      <div class="calcul-type">Beton arme &middot; Verification</div>
+      <div class="calcul-title">Dimensionnement &amp; verification des dalles et poutres</div>
+      <div class="norm-tags"><span class="norm-tag">EC2</span><span class="norm-tag">ELU / ELS</span></div>
+      <div class="calcul-desc">Feuille de calcul complete pour le dimensionnement et la verification des dalles et poutres en beton arme aux etats limites ultimes (ELU) et de service (ELS), selon l'Eurocode 2.</div>
+      <div class="calcul-footer">
+        <span class="calcul-format"><i class="fas fa-file"></i> .ods</span>
+        <a href="assets/calculs/Dim_Verif_Dalles_Poutres.ods" download class="calcul-dl"><i class="fas fa-download"></i> Telecharger</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <div class="section-tag">07 &middot; Formation</div>
+    <h2 class="section-title">Parcours academique</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-year">Depuis septembre 2025</div>
+      <div class="edu-degree">Master 1 &mdash; Genie Civil et Construction Durable</div>
+      <div class="edu-school">Universite de Reims Champagne-Ardenne</div>
+      <span class="edu-badge"><i class="fas fa-graduation-cap"></i> En cours</span>
+    </div>
+    <div class="edu-card reveal reveal-delay-1">
+      <div class="edu-year">Septembre 2022 &mdash; Mars 2025</div>
+      <div class="edu-degree">Licence &mdash; Genie Civil (GCCD)</div>
+      <div class="edu-school">Universite de Reims Champagne-Ardenne</div>
+      <span class="edu-badge"><i class="fas fa-check-circle"></i> Diplome</span>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes">
+  <div class="section-header reveal">
+    <div class="section-tag">08 &middot; Resultats academiques</div>
+    <h2 class="section-title">Evolution des notes par semestre</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="notes-layout">
+    <div class="chart-wrap reveal">
+      <canvas id="notesChart"></canvas>
+    </div>
+    <div class="highlight-cards reveal reveal-delay-1">
+      <div class="highlight-sem">
+        <div class="highlight-sem-title">S1 &mdash; L1 &middot; Matieres techniques &ge; 15</div>
+        <div class="highlight-tags">
+          <span class="highlight-tag">Physique Generale <span class="note">19.8</span></span>
+          <span class="highlight-tag">Mathematiques <span class="note">19.8</span></span>
+          <span class="highlight-tag">CAO / DAO <span class="note">19.75</span></span>
+          <span class="highlight-tag">Chimie Generale <span class="note">19.5</span></span>
+          <span class="highlight-tag">Circuits Electriques <span class="note">18.5</span></span>
+          <span class="highlight-tag">Geometrie Diff. <span class="note">18.5</span></span>
+          <span class="highlight-tag">Anglais <span class="note">20</span></span>
+          <span class="highlight-tag">Mecanique <span class="note">16.9</span></span>
+          <span class="highlight-tag">Sciences des Materiaux <span class="note">15.6</span></span>
+        </div>
+      </div>
+      <div class="highlight-sem">
+        <div class="highlight-sem-title">S2 &mdash; L1 &middot; Matieres techniques &ge; 15</div>
+        <div class="highlight-tags">
+          <span class="highlight-tag">Thermodynamique <span class="note">16.2</span></span>
+          <span class="highlight-tag">Probabilites &amp; Stats <span class="note">18.4</span></span>
+          <span class="highlight-tag">Anglais <span class="note">17.6</span></span>
+          <span class="highlight-tag">Pratique SPI <span class="note">15.3</span></span>
+        </div>
+      </div>
+      <div class="highlight-sem">
+        <div class="highlight-sem-title">S3 &amp; S4 &mdash; L2 &middot; Matieres techniques &ge; 15</div>
+        <div class="highlight-tags">
+          <span class="highlight-tag">RDM 2 <span class="note">18.5</span></span>
+          <span class="highlight-tag">UE Structure (S3) <span class="note">18.2</span></span>
+          <span class="highlight-tag">UE Mathematiques (S3) <span class="note">15.7</span></span>
+          <span class="highlight-tag">Calcul des structures <span class="note">16.4</span></span>
+          <span class="highlight-tag">Outils numeriques <span class="note">16.1</span></span>
+          <span class="highlight-tag">Anglais <span class="note">15.98</span></span>
+        </div>
+      </div>
+      <div class="highlight-sem">
+        <div class="highlight-sem-title">S5 &mdash; L3 &middot; Matieres techniques &ge; 15</div>
+        <div class="highlight-tags">
+          <span class="highlight-tag">Mecanique milieux continus 1 <span class="note">15.0</span></span>
+          <span class="highlight-tag">Thermique du batiment <span class="note">15.9</span></span>
+          <span class="highlight-tag">Mathematiques de l'ingenieur <span class="note">16.75</span></span>
+          <span class="highlight-tag">RDM 3 <span class="note">14.75</span></span>
+        </div>
+      </div>
+      <div class="highlight-sem">
+        <div class="highlight-sem-title">S6 &mdash; L3 &middot; Matieres techniques &ge; 15</div>
+        <div class="highlight-tags">
+          <span class="highlight-tag">Mecanique des fluides 1 <span class="note">17.5</span></span>
+          <span class="highlight-tag">Mecanique des fluides 2 <span class="note">17.3</span></span>
+          <span class="highlight-tag">Analyse limite des structures <span class="note">17.3</span></span>
+          <span class="highlight-tag">Mecanique milieux continus 2 <span class="note">16.7</span></span>
+          <span class="highlight-tag">Vibrations <span class="note">16.5</span></span>
+          <span class="highlight-tag">Stage <span class="note">16.4</span></span>
+          <span class="highlight-tag">Mecanique des sols <span class="note">16.0</span></span>
+          <span class="highlight-tag">UE65 <span class="note">15.2</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv-section">
+  <div class="section-header reveal">
+    <div class="section-tag">09 &middot; Documents</div>
+    <h2 class="section-title">Telecharger mon CV</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cv-cards reveal" id="cvCardsContainer"></div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-header reveal">
+    <div class="section-tag">10 &middot; Outils</div>
+    <h2 class="section-title">Logiciels maitrises</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="tools-row reveal">
+    <div class="tool-pill"><i class="fas fa-cube"></i> REVIT</div>
+    <div class="tool-pill"><i class="fas fa-drafting-compass"></i> AutoCAD</div>
+    <div class="tool-pill"><i class="fas fa-calculator"></i> Robot Structural Analysis</div>
+    <div class="tool-pill"><i class="fas fa-ruler-combined"></i> RDM 6</div>
+    <div class="tool-pill"><i class="fas fa-building"></i> Arche Graitec</div>
+    <div class="tool-pill"><i class="fas fa-file-excel"></i> Pack Office</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">11 &middot; Contact</div>
+    <h2 class="section-title">Travaillons ensemble</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner reveal">
+    <p style="color:var(--gray-600);line-height:1.85;font-size:0.9rem;">
+      Vous avez un projet, une opportunite de collaboration ou une offre de stage ?
+      Je suis disponible et a l'ecoute de toute proposition dans le domaine du BTP.
+    </p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <i class="fas fa-envelope"></i>
+        <p>Email</p>
+        <a href="mailto:massaersamb64@gmail.com">massaersamb64@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <i class="fas fa-phone"></i>
+        <p>Telephone</p>
+        <a href="tel:+33745690899">07 45 69 08 99</a>
+      </div>
+      <div class="contact-card">
+        <i class="fas fa-map-marker-alt"></i>
+        <p>Localisation</p>
+        <a>Reims, France</a>
+      </div>
+    </div>
+    <a href="mailto:massaersamb64@gmail.com" class="btn-primary" style="margin-top:0.5rem;"><i class="fas fa-paper-plane"></i> Envoyer un message</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <span>Massaer SAMB</span> &middot; Ingenieur Genie Civil &amp; Construction Durable</p>
+</footer>
+
+<!-- Admin link (discret) -->
+<a href="admin.html" class="admin-link" title="Administration"><i class="fas fa-cog"></i></a>
+
+<script>
+  // ── CV CONFIG (editable via admin panel) ──
+  const DEFAULT_CVS = [
+    {
+      id: 'cv-be-structures',
+      title: 'CV \u2014 Bureau d\'Etudes Structures',
+      subtitle: 'Oriente calcul de structures, dimensionnement et modelisation selon les Eurocodes.',
+      filename: 'CV_BE_Structures_Massaer.pdf',
+      icon: 'fa-building'
+    },
+    {
+      id: 'cv-conduite-travaux',
+      title: 'CV \u2014 Conduite de Travaux',
+      subtitle: 'Oriente suivi de chantier, coordination des travaux et gestion d\'operations BTP.',
+      filename: 'CV_Conduite_Travaux_Massaer.pdf',
+      icon: 'fa-hard-hat'
+    }
+  ];
+
+  function getCvList() {
+    try {
+      const stored = localStorage.getItem('portfolio_cvs');
+      if (stored) return JSON.parse(stored);
+    } catch(e) {}
+    return DEFAULT_CVS;
+  }
+
+  function renderCvSections() {
+    const cvs = getCvList();
+    // Hero buttons
+    const heroRow = document.getElementById('heroCvButtons');
+    if (heroRow) {
+      heroRow.innerHTML = cvs.map(cv =>
+        `<a href="assets/cv/${cv.filename}" download class="cv-btn"><i class="fas fa-file-pdf"></i> ${cv.title}</a>`
+      ).join('');
+    }
+    // CV cards section
+    const container = document.getElementById('cvCardsContainer');
+    if (container) {
+      container.innerHTML = cvs.map(cv =>
+        `<div class="cv-card">
+          <div class="cv-card-icon"><i class="fas ${cv.icon || 'fa-file-pdf'}"></i></div>
+          <div class="cv-card-title">${cv.title}</div>
+          <div class="cv-card-sub">${cv.subtitle}</div>
+          <a href="assets/cv/${cv.filename}" download class="cv-dl-btn"><i class="fas fa-download"></i> Telecharger</a>
+        </div>`
+      ).join('');
+    }
+  }
+
+  renderCvSections();
+
+  // ── Plan filter ──
+  function filterPlans(cat, btn) {
+    document.querySelectorAll('.plan-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.plan-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  // ── Chart ──
+  const notesCtx = document.getElementById('notesChart').getContext('2d');
+  new Chart(notesCtx, {
+    type: 'line',
+    data: {
+      labels: ['S1 (L1)', 'S2 (L1)', 'S3 (L2)', 'S4 (L2)', 'S5 (L3)', 'S6 (L3)'],
+      datasets: [{
+        label: 'Moyenne semestrielle / 20',
+        data: [16.99, 14.80, 14.11, 12.99, 12.51, 15.00],
+        borderColor: '#b8935a',
+        backgroundColor: 'rgba(184,147,90,0.08)',
+        borderWidth: 2,
+        pointBackgroundColor: '#b8935a',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        fill: true,
+        tension: 0.35
+      }, {
+        label: 'Seuil 15/20',
+        data: [15, 15, 15, 15, 15, 15],
+        borderColor: 'rgba(17,29,46,0.2)',
+        borderWidth: 1.5,
+        borderDash: [6, 4],
+        pointRadius: 0,
+        fill: false,
+        tension: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Inter', size: 11 }, color: '#2b2622', padding: 16 } },
+        tooltip: {
+          callbacks: {
+            label: ctx => ctx.dataset.label === 'Seuil 15/20' ? null : ` ${ctx.parsed.y.toFixed(2)} / 20`
+          }
+        }
+      },
+      scales: {
+        y: {
+          min: 10, max: 20,
+          ticks: { stepSize: 2, color: '#9a9590', font: { family: 'Inter', size: 11 } },
+          grid: { color: 'rgba(0,0,0,0.04)' }
+        },
+        x: {
+          ticks: { color: '#2b2622', font: { family: 'Inter', size: 11, weight: '600' } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Nav active on scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY + 100;
+    sections.forEach(sec => {
+      const top = sec.offsetTop;
+      const height = sec.offsetHeight;
+      const id = sec.getAttribute('id');
+      const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+      if (link) {
+        if (scrollY >= top && scrollY < top + height) {
+          link.style.color = 'var(--accent-soft)';
+        } else {
+          link.style.color = '';
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
